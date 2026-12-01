@@ -16,7 +16,7 @@ export async function savePrescription(prescription, token) {
   }
   catch (error) {
     console.error("Error :: savePrescription :: ", error)
-    return { success: false, message: result.message }
+    return { success: false, message: "Unable to save prescription. Please try again." }
   }
 }
 
@@ -36,9 +36,7 @@ export async function getPrescription(appointmentId, token) {
     }
 
     const result = await response.json();
-    console.log(result)
-    console.log(result)
-    return result; // This should be your prescription object
+    return result;
   } catch (error) {
     console.error("Error :: getPrescription ::", error);
     throw error;

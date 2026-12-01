@@ -30,22 +30,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // Fetch and pre-fill existing prescription if it exists
-  if (appointmentId && token) {
+  if (mode === "view" && appointmentId && token) {
     try {
       const response = await getPrescription(appointmentId, token);
-      console.log("getPrescription :: ", response);
-
-      // Now, check if the prescription exists in the response and access it from the array
-      if (response.prescription && response.prescription.length > 0) {
-        const existingPrescription = response.prescription[0]; // Access first prescription object
-        patientNameInput.value = existingPrescription.patientName || YOU;
+      if (response.prescription) {
+        const existingPrescription = response.prescription;
+        patientNameInput.value = existingPrescription.patientName || "You";
         medicinesInput.value = existingPrescription.medication || "";
         dosageInput.value = existingPrescription.dosage || "";
         notesInput.value = existingPrescription.doctorNotes || "";
       }
 
     } catch (error) {
-      console.warn("No existing prescription found or failed to load:", error);
+      console.error("Failed to load prescription:", error);
+      alert("Unable to load prescription. Please try again.");
     }
   }
   if (mode === 'view') {

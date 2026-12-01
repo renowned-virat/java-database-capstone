@@ -36,8 +36,6 @@ async function initializePage() {
       document.getElementById("patientName").value = patientName || "You";
       document.getElementById("doctorName").value = doctorName;
       document.getElementById("appointmentDate").value = appointmentDate;
-      document.getElementById("appointmentTime").value = appointmentTime;
-
       const timeSelect = document.getElementById("appointmentTime");
       doctor.availableTimes.forEach(time => {
         const option = document.createElement("option");
@@ -45,6 +43,10 @@ async function initializePage() {
         option.textContent = time;
         timeSelect.appendChild(option);
       });
+      const currentTime = appointmentTime.substring(0, 5);
+      const currentOption = Array.from(timeSelect.options)
+        .find(option => option.value.split("-")[0].trim() === currentTime);
+      if (currentOption) timeSelect.value = currentOption.value;
 
       // Handle form submission for updating the appointment
       document.getElementById("updateAppointmentForm").addEventListener("submit", async (e) => {
