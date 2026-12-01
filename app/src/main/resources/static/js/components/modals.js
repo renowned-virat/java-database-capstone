@@ -1,4 +1,7 @@
 // modals.js
+// Exposed globally because header.js calls openModal from inline onclick handlers.
+window.openModal = openModal;
+
 export function openModal(type) {
   let modalContent = '';
   if (type === 'addDoctor') {
@@ -75,9 +78,12 @@ export function openModal(type) {
   document.getElementById('modal-body').innerHTML = modalContent;
   document.getElementById('modal').style.display = 'block';
 
-  document.getElementById('closeModal').onclick = () => {
-    document.getElementById('modal').style.display = 'none';
-  };
+  const closeButton = document.getElementById('closeModal');
+  if (closeButton) {
+    closeButton.onclick = () => {
+      document.getElementById('modal').style.display = 'none';
+    };
+  }
 
   if (type === "patientSignup") {
     document.getElementById("signupBtn").addEventListener("click", signupPatient);
