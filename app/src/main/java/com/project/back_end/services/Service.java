@@ -1,6 +1,7 @@
 package com.project.back_end.services;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
@@ -96,7 +97,11 @@ public class Service {
      * Returns -1 if the doctor does not exist, 0 if the slot is not free, 1 if it can be booked.
      */
     public int validateAppointment(Appointment appointment) {
-        if (appointment.getDoctor() == null || appointment.getDoctor().getId() == null) {
+        if (appointment.getDoctor() == null || appointment.getDoctor().getId() == null
+                || appointment.getAppointmentTime() == null
+                || !appointment.getAppointmentTime().isAfter(LocalDateTime.now())
+                || appointment.getAppointmentTime().getSecond() != 0
+                || appointment.getAppointmentTime().getNano() != 0) {
             return -1;
         }
         Long doctorId = appointment.getDoctor().getId();
@@ -138,6 +143,9 @@ public class Service {
 
     public ResponseEntity<Map<String, Object>> filterPatient(String condition, String doctorName, String token) {
         try {
+            if (!tokenService.validateToken(token, "patient")) {
+                return unauthorized("Invalid or expired token");
+            }
             String email = tokenService.extractEmail(token);
             Patient patient = patientRepository.findByEmail(email);
             if (patient == null) {
@@ -181,7 +189,8 @@ public class Service {
      */
     public ResponseEntity<Map<String, Object>> getPatientAppointment(long id, String token, String user) {
         try {
-            if (!tokenService.validateToken(token, user)) {
+            if (!("patient".equals(user) || "doctor".equals(user))
+                    || !tokenService.validateToken(token, user)) {
                 return unauthorized("Invalid or expired token");
             }
             if ("patient".equals(user)) {

@@ -20,6 +20,7 @@ import com.project.back_end.DTO.Login;
 import com.project.back_end.models.Doctor;
 import com.project.back_end.services.DoctorService;
 import com.project.back_end.services.Service;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("${api.path}doctor")
@@ -54,7 +55,7 @@ public class DoctorController {
 
     @PostMapping("/{token}")
     public ResponseEntity<Map<String, String>> saveDoctor(@PathVariable String token,
-                                                          @RequestBody Doctor doctor) {
+                                                          @Valid @RequestBody Doctor doctor) {
         ResponseEntity<Map<String, String>> invalid = service.validateToken(token, "admin");
         if (invalid != null) {
             return invalid;

@@ -16,6 +16,7 @@ import com.project.back_end.DTO.Login;
 import com.project.back_end.models.Patient;
 import com.project.back_end.services.PatientService;
 import com.project.back_end.services.Service;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("${api.path}patient")
@@ -36,7 +37,7 @@ public class PatientController {
     }
 
     @PostMapping
-    public ResponseEntity<Map<String, String>> createPatient(@RequestBody Patient patient) {
+    public ResponseEntity<Map<String, String>> createPatient(@Valid @RequestBody Patient patient) {
         if (!service.validatePatient(patient)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("message", "Patient with this email or phone already exists"));

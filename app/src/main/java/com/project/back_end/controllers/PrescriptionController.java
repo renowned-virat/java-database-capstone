@@ -16,6 +16,7 @@ import com.project.back_end.models.Prescription;
 import com.project.back_end.services.AppointmentService;
 import com.project.back_end.services.PrescriptionService;
 import com.project.back_end.services.Service;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("${api.path}prescription")
@@ -36,7 +37,7 @@ public class PrescriptionController {
 
     @PostMapping("/{token}")
     public ResponseEntity<Map<String, String>> savePrescription(@PathVariable String token,
-                                                                @RequestBody Prescription prescription) {
+                                                                @Valid @RequestBody Prescription prescription) {
         ResponseEntity<Map<String, String>> invalid = service.validateToken(token, "doctor");
         if (invalid != null) {
             return invalid;

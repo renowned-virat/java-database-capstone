@@ -17,8 +17,13 @@ function renderDoctors(doctors) {
 }
 
 async function loadDoctors() {
-  const doctors = await getDoctors();
-  renderDoctors(doctors);
+  try {
+    const doctors = await getDoctors();
+    renderDoctors(doctors);
+  } catch (error) {
+    console.error("Failed to load doctors:", error);
+    contentDiv.textContent = "Unable to load doctors. Please try again.";
+  }
 }
 
 function valueOrNull(value) {

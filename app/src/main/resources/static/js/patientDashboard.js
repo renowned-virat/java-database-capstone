@@ -40,6 +40,7 @@ function loadDoctorCards() {
     })
     .catch(error => {
       console.error("Failed to load doctors:", error);
+      document.getElementById("content").textContent = "Unable to load doctors. Please try again.";
     });
 }
 // Filter Input
@@ -113,16 +114,11 @@ window.loginPatient = async function () {
       email,
       password
     }
-    console.log("loginPatient :: ", data)
     const response = await patientLogin(data);
-    console.log("Status Code:", response.status);
-    console.log("Response OK:", response.ok);
     if (response.ok) {
       const result = await response.json();
-      console.log(result);
-      selectRole('loggedPatient');
       localStorage.setItem('token', result.token)
-      window.location.href = '/pages/loggedPatientDashboard.html';
+      selectRole('loggedPatient');
     } else {
       alert('❌ Invalid credentials!');
     }

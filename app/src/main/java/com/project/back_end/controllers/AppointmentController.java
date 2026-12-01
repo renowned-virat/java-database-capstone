@@ -23,6 +23,7 @@ import com.project.back_end.services.AppointmentService;
 import com.project.back_end.services.DoctorService;
 import com.project.back_end.services.Service;
 import com.project.back_end.services.TokenService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("${api.path}appointments")
@@ -61,7 +62,7 @@ public class AppointmentController {
 
     @PostMapping("/{token}")
     public ResponseEntity<Map<String, String>> bookAppointment(@PathVariable String token,
-                                                               @RequestBody Appointment appointment) {
+                                                               @Valid @RequestBody Appointment appointment) {
         ResponseEntity<Map<String, String>> invalid = service.validateToken(token, "patient");
         if (invalid != null) {
             return invalid;
@@ -80,7 +81,7 @@ public class AppointmentController {
 
     @PutMapping("/{token}")
     public ResponseEntity<Map<String, String>> updateAppointment(@PathVariable String token,
-                                                                 @RequestBody Appointment appointment) {
+                                                                 @Valid @RequestBody Appointment appointment) {
         ResponseEntity<Map<String, String>> invalid = service.validateToken(token, "patient");
         if (invalid != null) {
             return invalid;

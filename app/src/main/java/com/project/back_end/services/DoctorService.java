@@ -96,42 +96,30 @@ public class DoctorService {
 
     @Transactional
     public int saveDoctor(Doctor doctor) {
-        try {
-            if (doctorRepository.findByEmail(doctor.getEmail()) != null) {
-                return -1;
-            }
-            doctorRepository.save(doctor);
-            return 1;
-        } catch (Exception e) {
-            return 0;
+        if (doctorRepository.findByEmail(doctor.getEmail()) != null) {
+            return -1;
         }
+        doctorRepository.save(doctor);
+        return 1;
     }
 
     @Transactional
     public int updateDoctor(Doctor doctor) {
-        try {
-            if (!doctorRepository.existsById(doctor.getId())) {
-                return -1;
-            }
-            doctorRepository.save(doctor);
-            return 1;
-        } catch (Exception e) {
-            return 0;
+        if (doctor.getId() == null || !doctorRepository.existsById(doctor.getId())) {
+            return -1;
         }
+        doctorRepository.save(doctor);
+        return 1;
     }
 
     @Transactional
     public int deleteDoctor(long id) {
-        try {
-            if (!doctorRepository.existsById(id)) {
-                return -1;
-            }
-            appointmentRepository.deleteAllByDoctorId(id);
-            doctorRepository.deleteById(id);
-            return 1;
-        } catch (Exception e) {
-            return 0;
+        if (!doctorRepository.existsById(id)) {
+            return -1;
         }
+        appointmentRepository.deleteAllByDoctorId(id);
+        doctorRepository.deleteById(id);
+        return 1;
     }
 
     @Transactional(readOnly = true)

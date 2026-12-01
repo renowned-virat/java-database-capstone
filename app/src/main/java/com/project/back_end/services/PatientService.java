@@ -18,18 +18,14 @@ public class PatientService {
     private final AppointmentRepository appointmentRepository;
 
     public PatientService(PatientRepository patientRepository,
-                          AppointmentRepository appointmentRepository) {
+            AppointmentRepository appointmentRepository) {
         this.patientRepository = patientRepository;
         this.appointmentRepository = appointmentRepository;
     }
 
     public int createPatient(Patient patient) {
-        try {
-            patientRepository.save(patient);
-            return 1;
-        } catch (Exception e) {
-            return 0;
-        }
+        patientRepository.save(patient);
+        return 1;
     }
 
     public Patient findPatientByEmail(String email) {
@@ -42,7 +38,8 @@ public class PatientService {
     }
 
     /**
-     * Condition "past" maps to completed (status 1), "future" to scheduled (status 0).
+     * Condition "past" maps to completed (status 1), "future" to scheduled (status
+     * 0).
      * Null, blank, or "null" values for either filter are ignored.
      */
     @Transactional(readOnly = true)

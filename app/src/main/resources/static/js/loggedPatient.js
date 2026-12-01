@@ -22,6 +22,7 @@ function loadDoctorCards() {
     })
     .catch(error => {
       console.error("Failed to load doctors:", error);
+      document.getElementById("content").textContent = "Unable to load doctors. Please try again.";
     });
 }
 
@@ -63,6 +64,10 @@ export function showBookingOverlay(e, doctor, patient) {
     const date = modalApp.querySelector("#appointment-date").value;
     const time = modalApp.querySelector("#appointment-time").value;
     const token = localStorage.getItem("token");
+    if (!date || !time) {
+      alert("Please select both date and time.");
+      return;
+    }
     const startTime = time.split('-')[0];
     const appointment = {
       doctor: { id: doctor.id },
